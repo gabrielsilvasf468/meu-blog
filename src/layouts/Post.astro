@@ -1,0 +1,143 @@
+---
+import Base from './Base.astro';
+
+export interface Props {
+  title: string;
+  description?: string;
+  pubDate: Date;
+  categoria: 'artigos' | 'lifestyle';
+  giscusRepo?: string;
+  giscusRepoId?: string;
+  giscusCategory?: string;
+  giscusCategoryId?: string;
+}
+
+const {
+  title,
+  description,
+  pubDate,
+  categoria,
+  giscusRepo,
+  giscusRepoId,
+  giscusCategory,
+  giscusCategoryId,
+} = Astro.props;
+
+const dataFormatada = pubDate.toLocaleDateString('pt-BR', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+
+const base = import.meta.env.BASE_URL;
+---
+
+<Base title={title} description={description}>
+  <article>
+    <header class="post-header">
+      <a href={`${base}${categoria}`} class="categoria-tag">{categoria}</a>
+      <h1>{title}</h1>
+      <time datetime={pubDate.toISOString()}>{dataFormatada}</time>
+    </header>
+
+    <div class="conteudo">
+      <slot />
+    </div>
+
+    {giscusRepo && (
+      <section class="comentarios">
+        <h2>Comentários</h2>
+        <script
+          src="https://giscus.app/client.js"
+          data-repo={giscusRepo}
+          data-repo-id={giscusRepoId}
+          data-category={giscusCategory}
+          data-category-id={giscusCategoryId}
+          data-mapping="pathname"
+          data-strict="0"
+          data-reactions-enabled="1"
+          data-emit-metadata="0"
+          data-input-position="top"
+          data-theme="light"
+          data-lang="pt"
+          crossorigin="anonymous"
+          async
+        ></script>
+      </section>
+    )}
+  </article>
+</Base>
+
+<style>
+  .post-header {
+    margin-bottom: 3rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--cor-borda);
+  }
+
+  .categoria-tag {
+    display: inline-block;
+    font-family: var(--fonte-ui);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    color: var(--cor-secundaria);
+    margin-bottom: 0.75rem;
+  }
+  .categoria-tag:hover { opacity: 0.6; }
+
+  h1 {
+    font-size: 2rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
+  }
+
+  time {
+    font-family: var(--fonte-ui);
+    font-size: 0.875rem;
+    color: var(--cor-secundaria);
+  }
+
+  .conteudo :global(h2) { font-size: 1.5rem; margin: 2.5rem 0 1rem; letter-spacing: -0.01em; }
+  .conteudo :global(h3) { font-size: 1.25rem; margin: 2rem 0 0.75rem; }
+  .conteudo :global(p) { margin-bottom: 1.5rem; }
+  .conteudo :global(ul), .conteudo :global(ol) { margin: 0 0 1.5rem 1.5rem; }
+  .conteudo :global(li) { margin-bottom: 0.5rem; }
+  .conteudo :global(blockquote) {
+    border-left: 3px solid var(--cor-borda);
+    padding-left: 1.25rem;
+    color: var(--cor-secundaria);
+    margin: 1.5rem 0;
+    font-style: italic;
+  }
+  .conteudo :global(code) {
+    background: #f5f5f5;
+    padding: 0.2em 0.4em;
+    border-radius: 3px;
+    font-size: 0.875em;
+  }
+  .conteudo :global(pre) {
+    background: #f5f5f5;
+    padding: 1.25rem;
+    border-radius: 6px;
+    overflow-x: auto;
+    margin-bottom: 1.5rem;
+  }
+  .conteudo :global(pre code) { background: none; padding: 0; }
+  .conteudo :global(img) { max-width: 100%; border-radius: 6px; margin: 1.5rem 0; }
+  .conteudo :global(hr) { border: none; border-top: 1px solid var(--cor-borda); margin: 2.5rem 0; }
+
+  .comentarios {
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--cor-borda);
+  }
+
+  .comentarios h2 {
+    font-size: 1.25rem;
+    margin-bottom: 1.5rem;
+    font-family: var(--fonte-ui);
+  }
+</style>

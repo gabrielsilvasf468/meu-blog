@@ -1,0 +1,139 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const artigos = (await getCollection('artigos')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+).slice(0, 3);
+
+const lifestyle = (await getCollection('lifestyle')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+).slice(0, 3);
+
+const base = import.meta.env.BASE_URL;
+---
+
+<Base title="Início — Meu Blog">
+  <section class="hero">
+    <h1>Olá, bem-vindo ao meu blog.</h1>
+    <p>Escrevo sobre ideias, experiências e o cotidiano.</p>
+  </section>
+
+  <section class="secao">
+    <div class="secao-cabecalho">
+      <h2>Artigos</h2>
+      <a href={`${base}artigos`}>Ver todos →</a>
+    </div>
+    <ul class="lista-posts">
+      {artigos.map((post) => (
+        <li>
+          <a href={`${base}artigos/${post.slug}`}>
+            <span class="post-titulo">{post.data.title}</span>
+            <time datetime={post.data.pubDate.toISOString()}>
+              {post.data.pubDate.toLocaleDateString('pt-BR', { year: 'numeric', month: 'short', day: 'numeric' })}
+            </time>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="secao">
+    <div class="secao-cabecalho">
+      <h2>Lifestyle</h2>
+      <a href={`${base}lifestyle`}>Ver todos →</a>
+    </div>
+    <ul class="lista-posts">
+      {lifestyle.map((post) => (
+        <li>
+          <a href={`${base}lifestyle/${post.slug}`}>
+            <span class="post-titulo">{post.data.title}</span>
+            <time datetime={post.data.pubDate.toISOString()}>
+              {post.data.pubDate.toLocaleDateString('pt-BR', { year: 'numeric', month: 'short', day: 'numeric' })}
+            </time>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding-bottom: 3rem;
+    margin-bottom: 3rem;
+    border-bottom: 1px solid var(--cor-borda);
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+  }
+
+  .hero p {
+    font-size: 1.125rem;
+    color: var(--cor-secundaria);
+  }
+
+  .secao { margin-bottom: 3rem; }
+
+  .secao-cabecalho {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+  }
+
+  .secao-cabecalho h2 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-family: var(--fonte-ui);
+    font-weight: 600;
+  }
+
+  .secao-cabecalho a {
+    font-family: var(--fonte-ui);
+    font-size: 0.85rem;
+    color: var(--cor-secundaria);
+  }
+
+  .lista-posts {
+    list-style: none;
+  }
+
+  .lista-posts li {
+    border-top: 1px solid var(--cor-borda);
+  }
+
+  .lista-posts li:last-child {
+    border-bottom: 1px solid var(--cor-borda);
+  }
+
+  .lista-posts a {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 1rem 0;
+    text-decoration: none;
+  }
+
+  .lista-posts a:hover .post-titulo { text-decoration: underline; text-underline-offset: 3px; }
+  .lista-posts a:hover { opacity: 1; }
+
+  .post-titulo {
+    font-size: 1rem;
+    font-family: var(--fonte-ui);
+  }
+
+  time {
+    font-family: var(--fonte-ui);
+    font-size: 0.8rem;
+    color: var(--cor-secundaria);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+</style>

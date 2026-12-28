@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Sobre — Meu Blog" description="Quem escreve aqui.">
+  <h1 class="titulo">Sobre</h1>
+
+  <div class="conteudo">
+    <p>
+      Olá! Sou <strong>Gabriel</strong> e escrevo sobre o que me interessa:
+      ideias, leituras, experiências e o dia a dia.
+    </p>
+
+    <p>
+      Este blog é um espaço pessoal — sem algoritmo, sem pressa.
+      Atualizo quando tenho algo para dizer.
+    </p>
+
+    <p>
+      Você pode me encontrar no
+      <a href="https://github.com/gabrielsilvasf468" target="_blank" rel="noopener">GitHub</a>.
+    </p>
+  </div>
+</Base>
+
+<style>
+  .titulo {
+    font-size: 2rem;
+    letter-spacing: -0.02em;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--cor-borda);
+  }
+
+  .conteudo p {
+    margin-bottom: 1.5rem;
+    max-width: 55ch;
+  }
+</style>

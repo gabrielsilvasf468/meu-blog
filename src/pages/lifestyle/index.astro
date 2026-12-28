@@ -1,0 +1,83 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('lifestyle')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const base = import.meta.env.BASE_URL;
+---
+
+<Base title="Lifestyle — Meu Blog" description="Posts sobre lifestyle e cotidiano.">
+  <h1 class="titulo-pagina">Lifestyle</h1>
+
+  <ul class="lista-posts">
+    {posts.map((post) => (
+      <li>
+        <a href={`${base}lifestyle/${post.slug}`}>
+          <div>
+            <span class="post-titulo">{post.data.title}</span>
+            {post.data.description && (
+              <p class="post-desc">{post.data.description}</p>
+            )}
+          </div>
+          <time datetime={post.data.pubDate.toISOString()}>
+            {post.data.pubDate.toLocaleDateString('pt-BR', { year: 'numeric', month: 'short', day: 'numeric' })}
+          </time>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Base>
+
+<style>
+  .titulo-pagina {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-family: var(--fonte-ui);
+    font-weight: 600;
+    margin-bottom: 2rem;
+  }
+
+  .lista-posts { list-style: none; }
+
+  .lista-posts li { border-top: 1px solid var(--cor-borda); }
+  .lista-posts li:last-child { border-bottom: 1px solid var(--cor-borda); }
+
+  .lista-posts a {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding: 1.25rem 0;
+    text-decoration: none;
+  }
+
+  .lista-posts a:hover { opacity: 1; }
+  .lista-posts a:hover .post-titulo { text-decoration: underline; text-underline-offset: 3px; }
+
+  .post-titulo {
+    display: block;
+    font-family: var(--fonte-ui);
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .post-desc {
+    font-size: 0.875rem;
+    color: var(--cor-secundaria);
+    font-family: var(--fonte-ui);
+    line-height: 1.5;
+  }
+
+  time {
+    font-family: var(--fonte-ui);
+    font-size: 0.8rem;
+    color: var(--cor-secundaria);
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding-top: 0.1rem;
+  }
+</style>
